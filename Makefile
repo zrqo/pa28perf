@@ -3,7 +3,7 @@ CFLAGS  ?= -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror
 CPPFLAGS = -Iinclude
 LDFLAGS  = -lm
 
-TARGET   = pa28
+TARGET   = pa28perf
 OBJS     = src/main.o src/pa28_isa.o src/pa28_climb.o src/pa28_cruise.o
 
 .PHONY: all clean test
