@@ -18,6 +18,15 @@ This project consolidates a suite of C11 performance calculators for the
 
 ---
 
+## Web Version
+
+An interactive web version of these calculators (backed by `pa28perf` via CGI)
+is available at:
+
+**<https://wax.cafe/pa28perf>**
+
+---
+
 ## Data Sources, Provenance & Modelling Assumptions
 
 All performance curves are reverse-engineered polynomial or piecewise-linear
