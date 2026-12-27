@@ -65,10 +65,12 @@ typedef struct {
     double isa_dev_c;   /* Temperature deviation from ISA [deg C / K] */
     double pressure_pa; /* ISA static pressure [Pa] */
     double sigma;       /* Relative air density rho / rho0 [-] */
+    double density_alt_ft; /* ICAO Density Altitude [ft] */
 } pa28_atmos_t;
 
 typedef struct {
     pa28_atmos_t atmos;
+    double roc_raw_fpm; /* Unclamped polynomial RoC [ft/min] */
     double roc_fpm;     /* Rate of climb [ft/min] */
     double roc_ms;      /* Rate of climb [m/s] */
     bool   fairings;    /* Wheel fairings installed */

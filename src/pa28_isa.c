@@ -83,6 +83,8 @@ static pa28_err_t compute_atmos(double alt_ft, double oat_k,
     out->isa_dev_c = actual_oat_k - temp_isa_k;
     out->pressure_pa = pressure_pa;
     out->sigma = sigma;
+    double da_m = (PA28_ISA_T0_K / PA28_ISA_LAPSE_KM) * (1.0 - pow(sigma, 1.0 / (b_exp - 1.0)));
+    out->density_alt_ft = da_m / PA28_FT_TO_M;
 
     return PA28_OK;
 }

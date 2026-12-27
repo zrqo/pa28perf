@@ -210,10 +210,10 @@ static int cmd_roc(int argc, char **argv)
 
     if (json) {
         printf("{\"alt_ft\":%.1f,\"isa_dev_c\":%.2f,\"oat_c\":%.2f,"
-               "\"sigma\":%.4f,\"fairings\":%s,\"roc_fpm\":%.0f,\"roc_ms\":%.2f}\n",
+               "\"sigma\":%.6f,\"density_alt_ft\":%.1f,\"fairings\":%s,\"roc_fpm\":%.0f,\"roc_raw_fpm\":%.1f,\"roc_ms\":%.2f}\n",
                alt_ft, res.atmos.isa_dev_c, res.atmos.oat_k - 273.15,
-               res.atmos.sigma, res.fairings ? "true" : "false",
-               res.roc_fpm, res.roc_ms);
+               res.atmos.sigma, res.atmos.density_alt_ft, res.fairings ? "true" : "false",
+               res.roc_fpm, res.roc_raw_fpm, res.roc_ms);
     } else {
         printf("Rate of climb (full throttle, 79 KIAS):\n");
         printf("  Pressure alt  : %.0f ft (ISA %+.1f C, OAT %.1f C, sigma %.3f)\n",
@@ -418,11 +418,11 @@ static int cmd_cruise(int argc, char **argv)
 
     if (json) {
         printf("{\"alt_ft\":%.1f,\"isa_dev_c\":%.2f,\"oat_c\":%.2f,"
-               "\"sigma\":%.4f,\"mixture\":\"%s\",\"power_pct\":%d,"
+               "\"sigma\":%.6f,\"density_alt_ft\":%.1f,\"mixture\":\"%s\",\"power_pct\":%d,"
                "\"fairings\":%s,\"tas_kt\":%.1f,\"tas_ms\":%.2f,"
                "\"capped_by_vmax\":%s,\"econ_vmax_warn\":%s}\n",
                alt_ft, res.atmos.isa_dev_c, res.atmos.oat_k - 273.15,
-               res.atmos.sigma,
+               res.atmos.sigma, res.atmos.density_alt_ft,
                res.mixture == PA28_MIX_BEST_POWER ? "best_power" : "best_economy",
                pa28_power_percent(res.power),
                res.fairings ? "true" : "false",
@@ -519,10 +519,10 @@ static int cmd_rpm(int argc, char **argv)
 
     if (json) {
         printf("{\"alt_ft\":%.1f,\"isa_dev_c\":%.2f,\"oat_c\":%.2f,"
-               "\"sigma\":%.4f,\"sigma_used\":%.4f,\"sigma_clamped\":%s,"
+               "\"sigma\":%.6f,\"density_alt_ft\":%.1f,\"sigma_used\":%.6f,\"sigma_clamped\":%s,"
                "\"power_pct\":%d,\"rpm\":%.0f}\n",
                alt_ft, res.atmos.isa_dev_c, res.atmos.oat_k - 273.15,
-               res.atmos.sigma, res.sigma_used,
+               res.atmos.sigma, res.atmos.density_alt_ft, res.sigma_used,
                res.sigma_clamped ? "true" : "false",
                pa28_power_percent(res.power), res.rpm);
     } else {

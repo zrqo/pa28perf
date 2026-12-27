@@ -37,20 +37,14 @@ pa28_err_t pa28_calc_roc(double alt_ft, double oat_k, bool fairings,
     }
 
     double s = atmos.sigma;
-    double roc_fpm = (-843.1259761 * s + 3345.4822584) * s - 1861.906977;
-    if (roc_fpm < 0.0) {
-        roc_fpm = 0.0;
-    }
-
-    /* POH note: wheel fairings removed reduces RoC by 40 ft/min. */
+    double roc_raw = (-843.1259761 * s + 3345.4822584) * s - 1861.906977;
     if (!fairings) {
-        roc_fpm -= 40.0;
-        if (roc_fpm < 0.0) {
-            roc_fpm = 0.0;
-        }
+        roc_raw -= 40.0;
     }
+    double roc_fpm = (roc_raw < 0.0) ? 0.0 : roc_raw;
 
     out->atmos = atmos;
+    out->roc_raw_fpm = roc_raw;
     out->roc_fpm = roc_fpm;
     out->roc_ms = roc_fpm * PA28_FPM_TO_MS;
     out->fairings = fairings;
